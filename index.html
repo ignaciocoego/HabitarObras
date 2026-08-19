@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitar Obra — Arquitectura y Dirección de Obra</title>
+<meta name="description" content="Estudio de arquitectura y dirección de obra. No mostramos renders: mostramos el antes, el durante y el después de cada obra que dirigimos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f2ee;color:#101010;font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#101010;text-decoration:none}
+a:hover{color:oklch(0.90 0.04 85)}
+button{font-family:inherit}
+@keyframes hb-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes hb-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hb-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hb-drift{0%{transform:scale(1.06) translate3d(0,0,0)}100%{transform:scale(1.14) translate3d(0,-2%,0)}}
+@keyframes hb-blink{0%,45%{opacity:1}50%,95%{opacity:.15}100%{opacity:1}}
+@keyframes hb-scroll-cue{0%{transform:translateY(-60%);opacity:0}40%{opacity:1}100%{transform:translateY(60%);opacity:0}}
+.img-slot{position:absolute;inset:0;overflow:hidden;background:rgba(127,127,127,.08);color:#101010}
+.img-slot--dark{color:#f4f2ee}
+.img-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.img-slot:not(.img-slot--filled){display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}
+.img-slot:not(.img-slot--filled)::before{content:'';position:absolute;inset:0;border:1.5px dashed currentColor;opacity:.3;pointer-events:none}
+.img-slot-cap{position:relative;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;line-height:1.6;opacity:.55;text-transform:uppercase;max-width:32ch}
+.hb-cta-nav:hover{transform:translateY(-2px);box-shadow:0 10px 30px oklch(0.90 0.04 85 / .5)}
+.hb-cta-lg:hover{transform:translateY(-3px);box-shadow:0 14px 44px oklch(0.90 0.04 85 / .55)}
+.hb-btn-light:hover{background:#101010;color:#f4f2ee}
+.hb-btn-dark:hover{background:#f4f2ee;color:#101010}
+</style>
+</head>
+<body>
+
+<div style="position:relative">
+
+<nav data-nav style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;color:#f4f2ee;transition:background .45s ease,color .45s ease,padding .45s ease;mix-blend-mode:normal">
+  <a href="#top" style="color:inherit;display:flex;flex-direction:column;gap:3px;line-height:1">
+    <span style="font-size:15px;font-weight:500;letter-spacing:.34em">HABITAR</span>
+    <span style="display:flex;align-items:center;gap:6px">
+      <span data-nav-rule style="display:block;width:58px;height:1px;background:currentColor"></span>
+      <span style="font-size:9.5px;font-weight:400;letter-spacing:.3em;font-family:'JetBrains Mono',monospace">OBRA</span>
+    </span>
+  </a>
+  <div style="display:flex;align-items:center;gap:30px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.18em">
+    <a href="#terminada" style="color:inherit">TERMINADA</a>
+    <a href="#proceso" style="color:inherit">EN PROCESO</a>
+    <a href="#estudio" style="color:inherit">ESTUDIO</a>
+    <a href="#contacto" style="color:inherit">CONTACTO</a>
+    <a href="#presupuesto" data-cta class="hb-cta-nav" style="color:#101010;background:oklch(0.90 0.04 85);border-radius:999px;padding:10px 20px;letter-spacing:.2em;box-shadow:0 6px 24px oklch(0.90 0.04 85 / .35);transition:transform .3s ease,box-shadow .3s ease,background .3s ease,color .3s ease">PRESUPUESTO →</a>
+  </div>
+</nav>
+
+<div data-scroll-bar style="position:fixed;top:0;left:0;height:2px;width:0;background:oklch(0.90 0.04 85);z-index:70;pointer-events:none"></div>
+
+<div data-section-rail style="position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:14px;pointer-events:none;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.24em;color:rgba(244,242,238,.55);transition:color .45s ease">
+  <span data-rail-item="top" style="display:flex;align-items:center;gap:8px;transition:opacity .4s ease"><span style="display:block;width:16px;height:1px;background:currentColor;transition:width .4s ease"></span>00</span>
+  <span data-rail-item="terminada" style="display:flex;align-items:center;gap:8px;transition:opacity .4s ease"><span style="display:block;width:16px;height:1px;background:currentColor;transition:width .4s ease"></span>01</span>
+  <span data-rail-item="proceso" style="display:flex;align-items:center;gap:8px;transition:opacity .4s ease"><span style="display:block;width:16px;height:1px;background:currentColor;transition:width .4s ease"></span>02</span>
+  <span data-rail-item="estudio" style="display:flex;align-items:center;gap:8px;transition:opacity .4s ease"><span style="display:block;width:16px;height:1px;background:currentColor;transition:width .4s ease"></span>03</span>
+</div>
+
+<!-- ░░ HERO ░░ -->
+<section id="top" style="position:relative;height:100vh;min-height:640px;background:#0e0e0c;overflow:hidden">
+  <div style="position:absolute;inset:0;animation:hb-drift 22s ease-in-out infinite alternate">
+    <div class="img-slot img-slot--dark"><span class="img-slot-cap">VIDEO / FOTO PORTADA — obra en construcción, plano general</span></div>
+  </div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,.72) 0%,rgba(10,10,9,.28) 42%,rgba(10,10,9,.86) 100%);pointer-events:none"></div>
+
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 7vh;pointer-events:none">
+    <div style="display:flex;align-items:baseline;gap:18px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:rgba(244,242,238,.62);margin-bottom:26px;animation:hb-rise 1s .1s both ease-out">
+      <span>EST. 2014</span><span>·</span><span>ARQUITECTURA · DIRECCIÓN DE OBRA · REFORMA INTEGRAL</span>
+    </div>
+    <h1 style="margin:0;color:#f4f2ee;font-weight:400;font-size:clamp(52px,13.2vw,210px);line-height:.9;letter-spacing:.13em;animation:hb-rise 1.1s .18s both ease-out">HABITAR</h1>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:6px;padding-right:clamp(56px,8vw,130px)">
+      <span style="display:block;height:1px;flex:1;background:#f4f2ee;transform-origin:left;animation:hb-line 1.5s .5s both cubic-bezier(.16,.84,.3,1)"></span>
+      <span style="font-family:'JetBrains Mono',monospace;color:#f4f2ee;font-size:clamp(13px,1.5vw,22px);letter-spacing:.3em;animation:hb-rise .9s 1.5s both ease-out">OBRA</span>
+    </div>
+    <p style="max-width:30ch;margin:34px 0 0;color:rgba(244,242,238,.78);font-size:clamp(15px,1.3vw,19px);line-height:1.5;font-weight:300;text-wrap:pretty;animation:hb-rise 1s .8s both ease-out">No mostramos renders. Mostramos el antes, el durante y el después de cada obra que dirigimos.</p>
+  </div>
+
+  <div data-cue style="position:absolute;right:5vw;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.26em;color:rgba(244,242,238,.5);writing-mode:vertical-rl">DESLIZAR</span>
+    <span style="position:relative;display:block;width:1px;height:74px;background:rgba(244,242,238,.22);overflow:hidden">
+      <span style="position:absolute;left:0;width:1px;height:34px;background:#f4f2ee;animation:hb-scroll-cue 2.4s ease-in-out infinite"></span>
+    </span>
+  </div>
+</section>
+
+<!-- ░░ MARQUEE ░░ -->
+<div style="background:#0e0e0c;color:#f4f2ee;padding:16px 0;overflow:hidden;border-top:1px solid rgba(244,242,238,.12)">
+  <div style="display:flex;width:max-content;animation:hb-marquee 34s linear infinite">
+    <div style="display:flex;gap:46px;padding-right:46px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;white-space:nowrap;align-items:center">
+      <span>DEMOLICIÓN</span><span>◆</span><span>ESTRUCTURA</span><span>◆</span><span>INSTALACIONES</span><span>◆</span><span>TERMINACIONES</span><span>◆</span><span>ENTREGA DE LLAVES</span><span>◆</span>
+      <span>DEMOLICIÓN</span><span>◆</span><span>ESTRUCTURA</span><span>◆</span><span>INSTALACIONES</span><span>◆</span><span>TERMINACIONES</span><span>◆</span><span>ENTREGA DE LLAVES</span><span>◆</span>
+    </div>
+    <div style="display:flex;gap:46px;padding-right:46px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;white-space:nowrap;align-items:center">
+      <span>DEMOLICIÓN</span><span>◆</span><span>ESTRUCTURA</span><span>◆</span><span>INSTALACIONES</span><span>◆</span><span>TERMINACIONES</span><span>◆</span><span>ENTREGA DE LLAVES</span><span>◆</span>
+      <span>DEMOLICIÓN</span><span>◆</span><span>ESTRUCTURA</span><span>◆</span><span>INSTALACIONES</span><span>◆</span><span>TERMINACIONES</span><span>◆</span><span>ENTREGA DE LLAVES</span><span>◆</span>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ OBRA TERMINADA ░░ -->
+<section id="terminada" style="padding:16vh 0 10vh;position:relative">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:0 5vw;margin-bottom:9vh;flex-wrap:wrap">
+    <div data-reveal>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:rgba(16,16,16,.5);margin-bottom:18px">01 — OBRA TERMINADA</div>
+      <h2 style="margin:0;font-weight:400;font-size:clamp(38px,6.4vw,96px);line-height:.94;letter-spacing:-.01em;max-width:16ch;text-wrap:balance">Arrastrá para ver<br>el antes y el después</h2>
+    </div>
+    <p data-reveal style="max-width:34ch;margin:0;font-size:15px;line-height:1.6;font-weight:300;color:rgba(16,16,16,.68);text-wrap:pretty">Cada obra se muestra como una sola imagen partida: a la izquierda el estado original, a la derecha el resultado entregado. Movés la línea y ves la transformación real.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14vh">
+
+    <article data-reveal style="padding:0 5vw">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px;flex-wrap:wrap">
+        <div style="display:flex;align-items:flex-end;gap:22px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:clamp(46px,7vw,104px);line-height:.8;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(16,16,16,.28)">01</span>
+          <div>
+            <h3 style="margin:0;font-size:clamp(24px,3vw,44px);font-weight:400;letter-spacing:.01em">Casa Ituzaingó</h3>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;color:rgba(16,16,16,.55);margin-top:8px">REFORMA INTEGRAL · 168 M² · ENTREGADA 2025</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;color:rgba(16,16,16,.5)">↔ ARRASTRAR</span>
+          <button data-open="t1" class="hb-btn-light" style="appearance:none;cursor:pointer;background:none;border:1px solid rgba(16,16,16,.35);color:#101010;border-radius:999px;padding:11px 20px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;transition:background .3s,color .3s">VER OBRA →</button>
+        </div>
+      </div>
+      <div data-wipe data-start="52" style="position:relative;width:100%;height:min(70vh,660px);overflow:hidden;background:#1a1a18;cursor:ew-resize;touch-action:none;clip-path:polygon(0 2.4%,100% 0,100% 100%,0 97.4%)">
+        <div style="position:absolute;inset:0">
+          <div class="img-slot img-slot--dark"><span class="img-slot-cap">ANTES — Casa Ituzaingó</span></div>
+        </div>
+        <div data-wipe-after style="position:absolute;inset:0;clip-path:inset(0 0 0 52%)">
+          <div class="img-slot img-slot--dark"><span class="img-slot-cap">DESPUÉS — Casa Ituzaingó</span></div>
+        </div>
+        <div data-wipe-handle style="position:absolute;top:0;bottom:0;left:52%;width:1px;background:#f4f2ee;pointer-events:none;z-index:4">
+          <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f4f2ee;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#101010;box-shadow:0 6px 30px rgba(0,0,0,.35)">↔</span>
+        </div>
+        <span style="position:absolute;left:22px;bottom:22px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#f4f2ee;background:rgba(14,14,12,.55);backdrop-filter:blur(6px);padding:7px 12px;pointer-events:none">ANTES</span>
+        <span style="position:absolute;right:22px;bottom:22px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#101010;background:oklch(0.90 0.04 85);padding:7px 12px;pointer-events:none">DESPUÉS</span>
+      </div>
+    </article>
+
+    <article data-reveal data-r="side-meta" style="padding:0 5vw;display:grid;grid-template-columns:1fr 240px;gap:34px;align-items:end">
+      <div>
+        <div style="display:flex;align-items:flex-end;gap:22px;margin-bottom:22px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:clamp(46px,7vw,104px);line-height:.8;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(16,16,16,.28)">02</span>
+          <div>
+            <h3 style="margin:0;font-size:clamp(24px,3vw,44px);font-weight:400">Loft Villa Crespo</h3>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;color:rgba(16,16,16,.55);margin-top:8px">RECICLAJE DE GALPÓN · 240 M² · ENTREGADA 2024</div>
+          </div>
+        </div>
+        <div data-wipe data-start="38" style="position:relative;width:100%;height:min(64vh,600px);overflow:hidden;background:#1a1a18;cursor:ew-resize;touch-action:none;clip-path:polygon(0 0,100% 2.6%,100% 97.4%,0 100%)">
+          <div style="position:absolute;inset:0">
+            <div class="img-slot img-slot--dark"><span class="img-slot-cap">ANTES — Loft Villa Crespo</span></div>
+          </div>
+          <div data-wipe-after style="position:absolute;inset:0;clip-path:inset(0 0 0 38%)">
+            <div class="img-slot img-slot--dark"><span class="img-slot-cap">DESPUÉS — Loft Villa Crespo</span></div>
+          </div>
+          <div data-wipe-handle style="position:absolute;top:0;bottom:0;left:38%;width:1px;background:#f4f2ee;pointer-events:none;z-index:4">
+            <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f4f2ee;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#101010;box-shadow:0 6px 30px rgba(0,0,0,.35)">↔</span>
+          </div>
+          <span style="position:absolute;left:22px;bottom:22px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#f4f2ee;background:rgba(14,14,12,.55);backdrop-filter:blur(6px);padding:7px 12px;pointer-events:none">ANTES</span>
+          <span style="position:absolute;right:22px;bottom:22px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#101010;background:oklch(0.90 0.04 85);padding:7px 12px;pointer-events:none">DESPUÉS</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;padding-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:rgba(16,16,16,.6)">
+        <div style="height:1px;background:rgba(16,16,16,.2)"></div>
+        <div>DIRECCIÓN DE OBRA<br><span style="color:#101010">Habitar Obra</span></div>
+        <div>DURACIÓN<br><span style="color:#101010">9 MESES</span></div>
+        <div>DESTACADO<br><span style="color:#101010">DOBLE ALTURA + PATIO INTERNO</span></div>
+        <button data-open="t2" class="hb-btn-light" style="appearance:none;cursor:pointer;background:none;border:1px solid rgba(16,16,16,.35);color:#101010;border-radius:999px;padding:11px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;transition:background .3s,color .3s">VER OBRA →</button>
+      </div>
+    </article>
+
+    <article data-reveal style="padding:0 5vw">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px;flex-wrap:wrap">
+        <div style="display:flex;align-items:flex-end;gap:22px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:clamp(46px,7vw,104px);line-height:.8;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(16,16,16,.28)">03</span>
+          <div>
+            <h3 style="margin:0;font-size:clamp(24px,3vw,44px);font-weight:400">Local Palermo 1120</h3>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;color:rgba(16,16,16,.55);margin-top:8px">PUESTA EN VALOR · 92 M² · ENTREGADA 2024</div>
+          </div>
+        </div>
+        <button data-open="t3" class="hb-btn-light" style="appearance:none;cursor:pointer;background:none;border:1px solid rgba(16,16,16,.35);color:#101010;border-radius:999px;padding:11px 20px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;transition:background .3s,color .3s">VER OBRA →</button>
+      </div>
+      <div data-wipe data-start="60" style="position:relative;width:82%;margin-left:auto;height:min(58vh,540px);overflow:hidden;background:#1a1a18;cursor:ew-resize;touch-action:none;clip-path:polygon(0 0,100% 0,100% 96%,0 100%)">
+        <div style="position:absolute;inset:0">
+          <div class="img-slot img-slot--dark"><span class="img-slot-cap">ANTES — Local Palermo</span></div>
+        </div>
+        <div data-wipe-after style="position:absolute;inset:0;clip-path:inset(0 0 0 60%)">
+          <div class="img-slot img-slot--dark"><span class="img-slot-cap">DESPUÉS — Local Palermo</span></div>
+        </div>
+        <div data-wipe-handle style="position:absolute;top:0;bottom:0;left:60%;width:1px;background:#f4f2ee;pointer-events:none;z-index:4">
+          <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#f4f2ee;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#101010;box-shadow:0 6px 30px rgba(0,0,0,.35)">↔</span>
+        </div>
+        <span style="position:absolute;left:22px;bottom:22px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#f4f2ee;background:rgba(14,14,12,.55);backdrop-filter:blur(6px);padding:7px 12px;pointer-events:none">ANTES</span>
+        <span style="position:absolute;right:22px;bottom:22px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:#101010;background:oklch(0.90 0.04 85);padding:7px 12px;pointer-events:none">DESPUÉS</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ░░ EN PROCESO ░░ -->
+<section id="proceso" style="background:#0e0e0c;color:#f4f2ee;padding:15vh 0 12vh;margin-top:12vh;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(244,242,238,.4),transparent)"></div>
+
+  <div style="padding:0 5vw;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:8vh">
+    <div data-reveal>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:rgba(244,242,238,.5);margin-bottom:18px">02 — EN PROCESO</div>
+      <h2 style="margin:0;font-weight:300;font-size:clamp(38px,6.4vw,96px);line-height:.94;max-width:18ch">Obras abiertas,<br>en tiempo real</h2>
+    </div>
+    <div data-reveal style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.2em;color:rgba(244,242,238,.6)">
+      <span style="width:7px;height:7px;border-radius:50%;background:oklch(0.90 0.04 85);animation:hb-blink 2.6s infinite"></span> ACTUALIZADO SEMANALMENTE
+    </div>
+  </div>
+
+  <!-- rail -->
+  <div style="padding:0 5vw;margin-bottom:7vh">
+    <div style="position:relative;height:80px">
+      <div style="position:absolute;left:0;right:0;top:26px;height:1px;background:rgba(244,242,238,.18)"></div>
+      <div data-rail-fill style="position:absolute;left:0;top:26px;height:1px;width:18%;background:#f4f2ee;transition:width .6s cubic-bezier(.16,.84,.3,1)"></div>
+      <div style="position:absolute;inset:0;display:flex;justify-content:space-between">
+        <button data-node="0" style="appearance:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:14px;color:#f4f2ee;font-family:'JetBrains Mono',monospace;text-align:left">
+          <span data-node-dot style="width:13px;height:13px;border-radius:50%;border:1px solid rgba(244,242,238,.5);background:#f4f2ee;margin-top:20px;transition:background .3s,transform .3s"></span>
+          <span style="font-size:10px;letter-spacing:.2em">EDIFICIO NÚÑEZ</span>
+        </button>
+        <button data-node="1" style="appearance:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(244,242,238,.55);font-family:'JetBrains Mono',monospace">
+          <span data-node-dot style="width:13px;height:13px;border-radius:50%;border:1px solid rgba(244,242,238,.5);background:transparent;margin-top:20px;transition:background .3s,transform .3s"></span>
+          <span style="font-size:10px;letter-spacing:.2em">QUINTA ESCOBAR</span>
+        </button>
+        <button data-node="2" style="appearance:none;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:14px;color:rgba(244,242,238,.55);font-family:'JetBrains Mono',monospace;text-align:right">
+          <span data-node-dot style="width:13px;height:13px;border-radius:50%;border:1px solid rgba(244,242,238,.5);background:transparent;margin-top:20px;transition:background .3s,transform .3s"></span>
+          <span style="font-size:10px;letter-spacing:.2em">OFICINAS MICROCENTRO</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- panels -->
+  <div style="position:relative;padding:0 5vw">
+
+    <div data-panel="0" style="display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;transition:opacity .5s ease">
+      <div style="position:relative;height:min(66vh,620px);clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)">
+        <div class="img-slot img-slot--dark"><span class="img-slot-cap">OBRA EN CURSO — Edificio Núñez (foto o video vertical)</span></div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(244,242,238,.5)">OBRA 01 / 03</div>
+        <h3 style="margin:16px 0 0;font-size:clamp(28px,3.6vw,54px);font-weight:400;line-height:1.02">Edificio Núñez</h3>
+        <p style="margin:20px 0 0;max-width:38ch;font-weight:300;font-size:15px;line-height:1.65;color:rgba(244,242,238,.72);text-wrap:pretty">Ocho unidades sobre lote entre medianeras. Hoy: losa del tercer nivel colada y tabiquería de planta baja en avance.</p>
+        <div style="display:flex;align-items:baseline;gap:14px;margin:38px 0 12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:clamp(38px,5vw,68px);font-weight:300;line-height:1;color:oklch(0.90 0.04 85)">62<span style="font-size:.4em">%</span></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:rgba(244,242,238,.5)">AVANCE FÍSICO</span>
+        </div>
+        <div style="height:2px;background:rgba(244,242,238,.16);overflow:hidden">
+          <div data-bar data-pct="62" style="height:2px;width:0;background:#f4f2ee;transition:width 1.6s cubic-bezier(.16,.84,.3,1)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(244,242,238,.55)">
+          <div>INICIO<br><span style="color:#f4f2ee">03 / 2025</span></div>
+          <div>ENTREGA<br><span style="color:#f4f2ee">11 / 2026</span></div>
+          <div>ETAPA<br><span style="color:#f4f2ee">ESTRUCTURA</span></div>
+        </div>
+        <button data-open="p1" class="hb-btn-dark" style="appearance:none;cursor:pointer;margin-top:36px;background:none;border:1px solid rgba(244,242,238,.4);color:#f4f2ee;border-radius:999px;padding:12px 22px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;transition:background .3s,color .3s">VER BITÁCORA DE OBRA →</button>
+      </div>
+    </div>
+
+    <div data-panel="1" style="display:none;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;transition:opacity .5s ease">
+      <div style="position:relative;height:min(66vh,620px);clip-path:polygon(0 4%,100% 0,100% 96%,0 100%)">
+        <div class="img-slot img-slot--dark"><span class="img-slot-cap">OBRA EN CURSO — Quinta Escobar</span></div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(244,242,238,.5)">OBRA 02 / 03</div>
+        <h3 style="margin:16px 0 0;font-size:clamp(28px,3.6vw,54px);font-weight:400;line-height:1.02">Quinta Escobar</h3>
+        <p style="margin:20px 0 0;max-width:38ch;font-weight:300;font-size:15px;line-height:1.65;color:rgba(244,242,238,.72);text-wrap:pretty">Casa de fin de semana con galería de hormigón visto y pileta. Cerramientos colocados, comienza la etapa de terminaciones.</p>
+        <div style="display:flex;align-items:baseline;gap:14px;margin:38px 0 12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:clamp(38px,5vw,68px);font-weight:300;line-height:1;color:oklch(0.90 0.04 85)">81<span style="font-size:.4em">%</span></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:rgba(244,242,238,.5)">AVANCE FÍSICO</span>
+        </div>
+        <div style="height:2px;background:rgba(244,242,238,.16);overflow:hidden">
+          <div data-bar data-pct="81" style="height:2px;width:0;background:#f4f2ee;transition:width 1.6s cubic-bezier(.16,.84,.3,1)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(244,242,238,.55)">
+          <div>INICIO<br><span style="color:#f4f2ee">08 / 2025</span></div>
+          <div>ENTREGA<br><span style="color:#f4f2ee">02 / 2027</span></div>
+          <div>ETAPA<br><span style="color:#f4f2ee">TERMINACIONES</span></div>
+        </div>
+        <button data-open="p2" class="hb-btn-dark" style="appearance:none;cursor:pointer;margin-top:36px;background:none;border:1px solid rgba(244,242,238,.4);color:#f4f2ee;border-radius:999px;padding:12px 22px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;transition:background .3s,color .3s">VER BITÁCORA DE OBRA →</button>
+      </div>
+    </div>
+
+    <div data-panel="2" style="display:none;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center;transition:opacity .5s ease">
+      <div style="position:relative;height:min(66vh,620px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)">
+        <div class="img-slot img-slot--dark"><span class="img-slot-cap">OBRA EN CURSO — Oficinas Microcentro</span></div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(244,242,238,.5)">OBRA 03 / 03</div>
+        <h3 style="margin:16px 0 0;font-size:clamp(28px,3.6vw,54px);font-weight:400;line-height:1.02">Oficinas Microcentro</h3>
+        <p style="margin:20px 0 0;max-width:38ch;font-weight:300;font-size:15px;line-height:1.65;color:rgba(244,242,238,.72);text-wrap:pretty">Reconversión de un piso de oficinas de 1960 en cinco estudios. Etapa de demolición selectiva y refuerzo de instalaciones.</p>
+        <div style="display:flex;align-items:baseline;gap:14px;margin:38px 0 12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:clamp(38px,5vw,68px);font-weight:300;line-height:1;color:oklch(0.90 0.04 85)">24<span style="font-size:.4em">%</span></span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:rgba(244,242,238,.5)">AVANCE FÍSICO</span>
+        </div>
+        <div style="height:2px;background:rgba(244,242,238,.16);overflow:hidden">
+          <div data-bar data-pct="24" style="height:2px;width:0;background:#f4f2ee;transition:width 1.6s cubic-bezier(.16,.84,.3,1)"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(244,242,238,.55)">
+          <div>INICIO<br><span style="color:#f4f2ee">06 / 2026</span></div>
+          <div>ENTREGA<br><span style="color:#f4f2ee">09 / 2027</span></div>
+          <div>ETAPA<br><span style="color:#f4f2ee">DEMOLICIÓN</span></div>
+        </div>
+        <button data-open="p3" class="hb-btn-dark" style="appearance:none;cursor:pointer;margin-top:36px;background:none;border:1px solid rgba(244,242,238,.4);color:#f4f2ee;border-radius:999px;padding:12px 22px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;transition:background .3s,color .3s">VER BITÁCORA DE OBRA →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ░░ ESTUDIO ░░ -->
+<section id="estudio" style="padding:15vh 5vw 12vh;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center">
+  <div data-reveal>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.26em;color:rgba(16,16,16,.5);margin-bottom:18px">03 — ESTUDIO</div>
+    <h2 style="margin:0;font-weight:400;font-size:clamp(30px,3.8vw,58px);line-height:1.08;max-width:22ch;text-wrap:pretty">Proyectamos y dirigimos. La obra no se delega.</h2>
+    <p style="margin:26px 0 0;max-width:44ch;font-size:15.5px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.7);text-wrap:pretty">Habitar Obra es un estudio de arquitectura y dirección de obra. Trabajamos con un número acotado de obras por año para estar en el lugar, controlar cada etapa y entregar en fecha.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,auto);gap:32px;margin-top:46px;justify-content:start">
+      <div><div style="font-size:clamp(30px,3.4vw,50px);font-weight:300">38</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;color:rgba(16,16,16,.55);margin-top:6px">OBRAS ENTREGADAS</div></div>
+      <div><div style="font-size:clamp(30px,3.4vw,50px);font-weight:300">12</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;color:rgba(16,16,16,.55);margin-top:6px">AÑOS EN OBRA</div></div>
+      <div><div style="font-size:clamp(30px,3.4vw,50px);font-weight:300">3</div><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.2em;color:rgba(16,16,16,.55);margin-top:6px">EN CURSO HOY</div></div>
+    </div>
+  </div>
+  <div data-reveal style="position:relative;height:min(72vh,680px);clip-path:polygon(0 3%,100% 0,100% 97%,0 100%)">
+    <div class="img-slot"><span class="img-slot-cap">EQUIPO / RETRATO EN OBRA</span></div>
+  </div>
+</section>
+
+<!-- ░░ CONTACTO ░░ -->
+<footer id="contacto" style="background:#0e0e0c;color:#f4f2ee;padding:14vh 5vw 5vh">
+  <div data-reveal style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap">
+    <h2 style="margin:0;font-weight:300;font-size:clamp(36px,7vw,120px);line-height:.92;letter-spacing:-.01em">Hablemos<br>de su obra</h2>
+    <div style="display:flex;flex-direction:column;gap:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em">
+      <a href="mailto:hola@habitarobra.com" style="color:#f4f2ee">HOLA@HABITAROBRA.COM</a>
+      <a href="#contacto" style="color:#f4f2ee">+54 9 11 0000 0000 · WHATSAPP</a>
+      <a href="#contacto" style="color:#f4f2ee">INSTAGRAM @HABITAROBRA</a>
+      <a href="#presupuesto" id="presupuesto" data-cta class="hb-cta-lg" style="color:#101010;background:oklch(0.90 0.04 85);border-radius:999px;padding:16px 26px;text-align:center;margin-top:14px;letter-spacing:.2em;box-shadow:0 8px 34px oklch(0.90 0.04 85 / .4);transition:transform .3s ease,box-shadow .3s ease">PEDIR PRESUPUESTO →</a>
+    </div>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:12vh;flex-wrap:wrap">
+    <div style="display:flex;flex-direction:column;gap:4px;line-height:1">
+      <span style="font-size:15px;font-weight:500;letter-spacing:.34em">HABITAR</span>
+      <span style="display:flex;align-items:center;gap:6px">
+        <span style="display:block;width:58px;height:1px;background:currentColor"></span>
+        <span style="font-size:9.5px;letter-spacing:.3em;font-family:'JetBrains Mono',monospace">OBRA</span>
+      </span>
+    </div>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:rgba(244,242,238,.45)">BUENOS AIRES, ARGENTINA · © 2026</span>
+  </div>
+</footer>
+
+<!-- ░░ FICHA DE OBRA (overlay) ░░ -->
+<div data-sheet style="position:fixed;inset:0;z-index:100;background:#f4f2ee;overflow-y:auto;overflow-x:hidden;display:none;opacity:0;transition:opacity .45s ease">
+  <div data-sheet-inner style="transform:translateY(38px);transition:transform .6s cubic-bezier(.16,.84,.3,1)">
+
+    <div style="position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;background:rgba(244,242,238,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,16,16,.1)">
+      <div style="display:flex;flex-direction:column;gap:3px;line-height:1">
+        <span style="font-size:13px;font-weight:500;letter-spacing:.34em">HABITAR</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="display:block;width:48px;height:1px;background:currentColor"></span><span style="font-size:8.5px;letter-spacing:.3em;font-family:'JetBrains Mono',monospace">OBRA</span></span>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <a href="#presupuesto" data-sheet-close style="color:#f4f2ee;background:#101010;border-radius:999px;padding:10px 20px;box-shadow:0 6px 22px rgba(16,16,16,.22);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em">PRESUPUESTO →</a>
+        <button data-sheet-close class="hb-btn-light" style="appearance:none;cursor:pointer;background:none;border:1px solid rgba(16,16,16,.3);border-radius:999px;width:40px;height:40px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#101010;transition:background .3s,color .3s">✕</button>
+      </div>
+    </div>
+
+    <div data-detail="t1" style="display:none">
+      <div style="position:relative;height:min(68vh,660px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)"><div class="img-slot"><span class="img-slot-cap">FOTO PRINCIPAL — Casa Ituzaingó terminada</span></div></div>
+      <div style="padding:8vh 5vw 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(16,16,16,.5)">OBRA TERMINADA · 01</div>
+          <h2 style="margin:16px 0 0;font-size:clamp(34px,5.4vw,80px);font-weight:400;line-height:.98">Casa Ituzaingó</h2>
+          <p style="margin:28px 0 0;max-width:52ch;font-size:16px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.72);text-wrap:pretty">Vivienda de los años 70 puesta en valor por completo: se liberó la planta baja, se reemplazaron instalaciones y se abrió el frente al jardín con una carpintería de piso a techo. Dirección de obra integral a cargo del estudio.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(16,16,16,.55);padding-top:12px">
+          <div style="grid-column:1/-1;height:1px;background:rgba(16,16,16,.18)"></div>
+          <div>SUPERFICIE<br><span style="color:#101010;font-size:12px">168 M²</span></div>
+          <div>AÑO<br><span style="color:#101010;font-size:12px">2025</span></div>
+          <div>UBICACIÓN<br><span style="color:#101010;font-size:12px">ITUZAINGÓ, BS AS</span></div>
+          <div>DURACIÓN<br><span style="color:#101010;font-size:12px">7 MESES</span></div>
+        </div>
+      </div>
+      <div style="padding:7vh 5vw 10vh;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:26vh;gap:20px">
+        <div style="grid-column:span 4;grid-row:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Foto 01</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Foto 02</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Detalle</span></div></div>
+        <div style="grid-column:span 3;position:relative"><div class="img-slot"><span class="img-slot-cap">Planta / croquis</span></div></div>
+        <div style="grid-column:span 3;position:relative"><div class="img-slot"><span class="img-slot-cap">Foto exterior</span></div></div>
+      </div>
+    </div>
+
+    <div data-detail="t2" style="display:none">
+      <div style="position:relative;height:min(68vh,660px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)"><div class="img-slot"><span class="img-slot-cap">FOTO PRINCIPAL — Loft Villa Crespo</span></div></div>
+      <div style="padding:8vh 5vw 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(16,16,16,.5)">OBRA TERMINADA · 02</div>
+          <h2 style="margin:16px 0 0;font-size:clamp(34px,5.4vw,80px);font-weight:400;line-height:.98">Loft Villa Crespo</h2>
+          <p style="margin:28px 0 0;max-width:52ch;font-size:16px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.72);text-wrap:pretty">Galpón de chapa y ladrillo reconvertido en vivienda. Se conservó la estructura metálica original y el muro de ladrillo a la vista, se sumó un entrepiso de madera y un piso de tablas recuperadas colocado a mano.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(16,16,16,.55);padding-top:12px">
+          <div style="grid-column:1/-1;height:1px;background:rgba(16,16,16,.18)"></div>
+          <div>SUPERFICIE<br><span style="color:#101010;font-size:12px">240 M²</span></div>
+          <div>AÑO<br><span style="color:#101010;font-size:12px">2024</span></div>
+          <div>UBICACIÓN<br><span style="color:#101010;font-size:12px">VILLA CRESPO, CABA</span></div>
+          <div>DURACIÓN<br><span style="color:#101010;font-size:12px">9 MESES</span></div>
+        </div>
+      </div>
+      <div style="padding:7vh 5vw 10vh;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:26vh;gap:20px">
+        <div style="grid-column:span 3;grid-row:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Antes</span></div></div>
+        <div style="grid-column:span 3;grid-row:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Después</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Detalle estructura</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Piso recuperado</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Entrepiso</span></div></div>
+      </div>
+    </div>
+
+    <div data-detail="t3" style="display:none">
+      <div style="position:relative;height:min(68vh,660px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)"><div class="img-slot"><span class="img-slot-cap">FOTO PRINCIPAL — Local Palermo 1120</span></div></div>
+      <div style="padding:8vh 5vw 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(16,16,16,.5)">OBRA TERMINADA · 03</div>
+          <h2 style="margin:16px 0 0;font-size:clamp(34px,5.4vw,80px);font-weight:400;line-height:.98">Local Palermo 1120</h2>
+          <p style="margin:28px 0 0;max-width:52ch;font-size:16px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.72);text-wrap:pretty">Puesta en valor de un local a la calle: fachada recuperada, nueva vidriera, cielorraso técnico y depósito reorganizado. Obra ejecutada en etapas para que el comercio siguiera abierto.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(16,16,16,.55);padding-top:12px">
+          <div style="grid-column:1/-1;height:1px;background:rgba(16,16,16,.18)"></div>
+          <div>SUPERFICIE<br><span style="color:#101010;font-size:12px">92 M²</span></div>
+          <div>AÑO<br><span style="color:#101010;font-size:12px">2024</span></div>
+          <div>UBICACIÓN<br><span style="color:#101010;font-size:12px">PALERMO, CABA</span></div>
+          <div>DURACIÓN<br><span style="color:#101010;font-size:12px">4 MESES</span></div>
+        </div>
+      </div>
+      <div style="padding:7vh 5vw 10vh;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:26vh;gap:20px">
+        <div style="grid-column:span 4;grid-row:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Vidriera</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Interior</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Detalle</span></div></div>
+      </div>
+    </div>
+
+    <div data-detail="p1" style="display:none">
+      <div style="position:relative;height:min(68vh,660px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)"><div class="img-slot"><span class="img-slot-cap">FOTO / VIDEO — Edificio Núñez hoy</span></div></div>
+      <div style="padding:8vh 5vw 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(16,16,16,.5)">EN PROCESO · 62% DE AVANCE</div>
+          <h2 style="margin:16px 0 0;font-size:clamp(34px,5.4vw,80px);font-weight:400;line-height:.98">Edificio Núñez</h2>
+          <p style="margin:28px 0 0;max-width:52ch;font-size:16px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.72);text-wrap:pretty">Bitácora de obra semana a semana: ocho unidades sobre lote entre medianeras, con losas de hormigón visto y tabiquería en seco.</p>
+        </div>
+        <div style="display:grid;gap:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(16,16,16,.55);padding-top:12px">
+          <div style="height:1px;background:rgba(16,16,16,.18)"></div>
+          <div>ETAPAS<br><span style="color:#101010;font-size:12px">DEMOLICIÓN ✓ · FUNDACIONES ✓ · ESTRUCTURA ● · INSTALACIONES ○ · TERMINACIONES ○</span></div>
+          <div>PRÓXIMO HITO<br><span style="color:#101010;font-size:12px">LOSA NIVEL 4 · 09/2026</span></div>
+        </div>
+      </div>
+      <div style="padding:7vh 5vw 10vh;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:26vh;gap:20px">
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Semana 1</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Semana 2</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Semana 3</span></div></div>
+        <div style="grid-column:span 6;position:relative"><div class="img-slot"><span class="img-slot-cap">Video de avance (panorámica)</span></div></div>
+      </div>
+    </div>
+
+    <div data-detail="p2" style="display:none">
+      <div style="position:relative;height:min(68vh,660px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)"><div class="img-slot"><span class="img-slot-cap">FOTO / VIDEO — Quinta Escobar hoy</span></div></div>
+      <div style="padding:8vh 5vw 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(16,16,16,.5)">EN PROCESO · 81% DE AVANCE</div>
+          <h2 style="margin:16px 0 0;font-size:clamp(34px,5.4vw,80px);font-weight:400;line-height:.98">Quinta Escobar</h2>
+          <p style="margin:28px 0 0;max-width:52ch;font-size:16px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.72);text-wrap:pretty">Casa de fin de semana con galería de hormigón visto y pileta. Cerramientos colocados; avanza revestimiento y equipamiento fijo.</p>
+        </div>
+        <div style="display:grid;gap:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(16,16,16,.55);padding-top:12px">
+          <div style="height:1px;background:rgba(16,16,16,.18)"></div>
+          <div>ETAPAS<br><span style="color:#101010;font-size:12px">ESTRUCTURA ✓ · CERRAMIENTOS ✓ · INSTALACIONES ✓ · TERMINACIONES ●</span></div>
+          <div>PRÓXIMO HITO<br><span style="color:#101010;font-size:12px">PILETA Y PARQUE · 12/2026</span></div>
+        </div>
+      </div>
+      <div style="padding:7vh 5vw 10vh;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:26vh;gap:20px">
+        <div style="grid-column:span 3;grid-row:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Galería</span></div></div>
+        <div style="grid-column:span 3;position:relative"><div class="img-slot"><span class="img-slot-cap">Interior</span></div></div>
+        <div style="grid-column:span 3;position:relative"><div class="img-slot"><span class="img-slot-cap">Detalle hormigón</span></div></div>
+      </div>
+    </div>
+
+    <div data-detail="p3" style="display:none">
+      <div style="position:relative;height:min(68vh,660px);clip-path:polygon(0 0,100% 0,100% 96%,0 100%)"><div class="img-slot"><span class="img-slot-cap">FOTO / VIDEO — Oficinas Microcentro hoy</span></div></div>
+      <div style="padding:8vh 5vw 0;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:start">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;color:rgba(16,16,16,.5)">EN PROCESO · 24% DE AVANCE</div>
+          <h2 style="margin:16px 0 0;font-size:clamp(34px,5.4vw,80px);font-weight:400;line-height:.98">Oficinas Microcentro</h2>
+          <p style="margin:28px 0 0;max-width:52ch;font-size:16px;line-height:1.7;font-weight:300;color:rgba(16,16,16,.72);text-wrap:pretty">Un piso de oficinas de 1960 en reconversión: cinco estudios independientes, instalaciones nuevas y recuperación de las ventanas originales.</p>
+        </div>
+        <div style="display:grid;gap:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:rgba(16,16,16,.55);padding-top:12px">
+          <div style="height:1px;background:rgba(16,16,16,.18)"></div>
+          <div>ETAPAS<br><span style="color:#101010;font-size:12px">DEMOLICIÓN ● · INSTALACIONES ○ · TABIQUERÍA ○ · TERMINACIONES ○</span></div>
+          <div>PRÓXIMO HITO<br><span style="color:#101010;font-size:12px">FIN DE DEMOLICIÓN · 10/2026</span></div>
+        </div>
+      </div>
+      <div style="padding:7vh 5vw 10vh;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:26vh;gap:20px">
+        <div style="grid-column:span 4;position:relative"><div class="img-slot"><span class="img-slot-cap">Estado actual</span></div></div>
+        <div style="grid-column:span 2;position:relative"><div class="img-slot"><span class="img-slot-cap">Ventanas originales</span></div></div>
+      </div>
+    </div>
+
+    <div style="background:#0e0e0c;color:#f4f2ee;padding:10vh 5vw;display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:wrap">
+      <h3 style="margin:0;font-weight:300;font-size:clamp(26px,4vw,56px);line-height:1;max-width:20ch">¿Querés una obra así?</h3>
+      <a href="#presupuesto" data-cta data-sheet-close style="color:#101010;background:oklch(0.90 0.04 85);border-radius:999px;padding:18px 30px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em">PEDIR PRESUPUESTO →</a>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document;
+  var q = function (s) { return Array.from(root.querySelectorAll(s)); };
+  var accent = 'oklch(0.90 0.04 85)';
+
+  // ---- antes / después wipes ----
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  q('[data-wipe]').forEach(function (stage) {
+    var after = stage.querySelector('[data-wipe-after]');
+    var handle = stage.querySelector('[data-wipe-handle]');
+    var start = parseFloat(stage.dataset.start || 50);
+    var set = function (pct) {
+      after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+      handle.style.left = pct + '%';
+    };
+    set(start);
+    stage.style.userSelect = 'none';
+    var dragging = false;
+    var fromEvent = function (ev) {
+      var r = stage.getBoundingClientRect();
+      return clamp(((ev.clientX - r.left) / r.width) * 100, 0, 100);
+    };
+    var smooth = function (on) {
+      var t = on ? 'none' : 'left .5s cubic-bezier(.16,.84,.3,1)';
+      handle.style.transition = t;
+      after.style.transition = on ? 'none' : 'clip-path .5s cubic-bezier(.16,.84,.3,1)';
+    };
+    stage.addEventListener('pointerenter', function () { smooth(false); });
+    stage.addEventListener('pointermove', function (ev) { set(fromEvent(ev)); });
+    stage.addEventListener('pointerleave', function () { if (!dragging) { smooth(false); set(start); } });
+    stage.addEventListener('pointerdown', function (ev) {
+      dragging = true;
+      smooth(true);
+      try { stage.setPointerCapture(ev.pointerId); } catch (e) {}
+      set(fromEvent(ev));
+      ev.preventDefault();
+    });
+    stage.addEventListener('pointerup', function (ev) {
+      dragging = false;
+      smooth(false);
+      try { stage.releasePointerCapture(ev.pointerId); } catch (e) {}
+    });
+    stage.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+  });
+
+  // ---- reveal on scroll ----
+  var reveals = q('[data-reveal]');
+  reveals.forEach(function (e) {
+    e.style.opacity = '0';
+    e.style.transform = 'translateY(28px)';
+    e.style.transition = 'opacity .9s cubic-bezier(.16,.84,.3,1), transform .9s cubic-bezier(.16,.84,.3,1)';
+  });
+  var ro = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'none';
+        ro.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(function (e) { ro.observe(e); });
+
+  // ---- progress bars ----
+  var bars = q('[data-bar]');
+  var bo = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.style.width = en.target.dataset.pct + '%';
+        bo.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach(function (e) { bo.observe(e); });
+
+  // ---- en proceso: rail nodes ----
+  var nodes = q('[data-node]');
+  var panels = q('[data-panel]');
+  var fill = root.querySelector('[data-rail-fill]');
+  var select = function (i) {
+    nodes.forEach(function (n, k) {
+      var dot = n.querySelector('[data-node-dot]');
+      n.style.color = k === i ? '#f4f2ee' : 'rgba(244,242,238,.55)';
+      dot.style.background = k === i ? '#f4f2ee' : 'transparent';
+      dot.style.transform = k === i ? 'scale(1.25)' : 'scale(1)';
+    });
+    panels.forEach(function (p, k) {
+      p.style.display = k === i ? 'grid' : 'none';
+      if (k === i) {
+        p.style.opacity = '0';
+        requestAnimationFrame(function () { p.style.opacity = '1'; });
+        p.querySelectorAll('[data-bar]').forEach(function (b) {
+          b.style.width = '0';
+          requestAnimationFrame(function () { b.style.width = b.dataset.pct + '%'; });
+        });
+      }
+    });
+    if (fill) fill.style.width = (i === 0 ? 18 : i === 1 ? 50 : 100) + '%';
+  };
+  nodes.forEach(function (n, i) { n.addEventListener('click', function () { select(i); }); });
+  select(0);
+
+  // ---- ficha de obra (overlay) ----
+  var sheet = root.querySelector('[data-sheet]');
+  var sheetInner = root.querySelector('[data-sheet-inner]');
+  var details = q('[data-detail]');
+  var lastY = 0;
+  var openSheet = function (key) {
+    lastY = window.scrollY;
+    details.forEach(function (d) { d.style.display = d.dataset.detail === key ? 'block' : 'none'; });
+    sheet.style.display = 'block';
+    sheet.scrollTop = 0;
+    requestAnimationFrame(function () {
+      sheet.style.opacity = '1';
+      sheetInner.style.transform = 'translateY(0)';
+    });
+    document.body.style.overflow = 'hidden';
+  };
+  var closeSheet = function (targetId) {
+    sheet.style.opacity = '0';
+    sheetInner.style.transform = 'translateY(38px)';
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      sheet.style.display = 'none';
+      var t = targetId && document.getElementById(targetId);
+      if (t) window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY - 80);
+      else window.scrollTo(0, lastY);
+    }, 420);
+  };
+  q('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openSheet(b.dataset.open); }); });
+  q('[data-sheet-close]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      var href = b.getAttribute('href');
+      if (href && href.charAt(0) === '#') { ev.preventDefault(); closeSheet(href.slice(1)); }
+      else closeSheet();
+    });
+  });
+  window.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && sheet.style.display === 'block') closeSheet(null);
+  });
+
+  // ---- animaciones de scroll ----
+  var bar = root.querySelector('[data-scroll-bar]');
+  var nav = root.querySelector('[data-nav]');
+  var rail = root.querySelector('[data-section-rail]');
+  var railItems = q('[data-rail-item]');
+  var parallax = q('[data-panel] > div:first-child, #estudio [data-reveal]:last-child');
+  parallax.forEach(function (e) { e.dataset.px = '1'; e.style.willChange = 'transform'; });
+  var anchors = ['top', 'terminada', 'proceso', 'estudio'].map(function (id) { return { id: id, el: document.getElementById(id) }; });
+
+  // ---- modo móvil (layout adaptativo) ----
+  var navLinks = nav ? nav.children[1] : null;
+  var cue = root.querySelector('[data-cue]');
+  var twoCols = q('#estudio, [data-panel]').concat(q('[data-detail] > div:nth-child(2)'));
+  var sideMeta = q('[data-r="side-meta"]');
+  var galleries = q('[data-detail] > div:nth-child(3)');
+  var stages = q('[data-wipe]');
+  var railBtns = q('[data-node]');
+  var panelImgs = q('[data-panel] > div:first-child, #estudio [data-reveal]:last-child, [data-detail] > div:first-child');
+  twoCols.concat(sideMeta).forEach(function (gr) {
+    Array.from(gr.children).forEach(function (c) { c.style.minWidth = '0'; });
+  });
+
+  var isM = null;
+  var memo = new WeakMap();
+  var rset = function (el, prop, mobileValue, m) {
+    if (!el) return;
+    var saved = memo.get(el);
+    if (!saved) { saved = {}; memo.set(el, saved); }
+    if (!(prop in saved)) saved[prop] = el.style[prop];
+    el.style[prop] = m ? mobileValue : saved[prop];
+  };
+  var applyResponsive = function () {
+    var m = window.innerWidth < 860;
+    if (m === isM) return;
+    isM = m;
+    rset(rail, 'display', 'none', m);
+    rset(cue, 'display', 'none', m);
+    if (navLinks) {
+      rset(navLinks, 'gap', '14px', m);
+      Array.from(navLinks.children).forEach(function (a) {
+        var isCta = a.hasAttribute('data-cta');
+        rset(a, 'display', isCta ? 'block' : 'none', m);
+        if (isCta) { rset(a, 'padding', '9px 15px', m); rset(a, 'fontSize', '9.5px', m); }
+      });
+    }
+    twoCols.forEach(function (el) { rset(el, 'gridTemplateColumns', '1fr', m); rset(el, 'gap', '6vh', m); });
+    sideMeta.forEach(function (el) { rset(el, 'gridTemplateColumns', '1fr', m); rset(el, 'gap', '26px', m); });
+    galleries.forEach(function (g) {
+      rset(g, 'gridTemplateColumns', 'repeat(2,1fr)', m);
+      rset(g, 'gridAutoRows', '20vh', m);
+      Array.from(g.children).forEach(function (c) { rset(c, 'gridColumn', 'span 2', m); rset(c, 'gridRow', 'span 1', m); });
+    });
+    stages.forEach(function (st) {
+      rset(st, 'height', '52vh', m);
+      rset(st, 'width', '100%', m);
+      rset(st, 'marginLeft', '0', m);
+      var h = st.querySelector('[data-wipe-handle] span');
+      rset(h, 'width', '42px', m);
+      rset(h, 'height', '42px', m);
+    });
+    panelImgs.forEach(function (p) { rset(p, 'height', '46vh', m); });
+    railBtns.forEach(function (b) { rset(b.querySelector('span:last-child'), 'fontSize', '8px', m); });
+    var est = root.querySelector('#estudio');
+    rset(est, 'padding', '11vh 6vw 9vh', m);
+  };
+  applyResponsive();
+  window.addEventListener('resize', applyResponsive);
+
+  var ticking = false;
+  var onScroll = function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.scrollY, vh = window.innerHeight;
+      var max = document.documentElement.scrollHeight - vh;
+      if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+
+      var past = y > vh * 0.86;
+      if (nav) {
+        nav.style.background = past ? 'rgba(244,242,238,.92)' : 'transparent';
+        nav.style.color = past ? '#101010' : '#f4f2ee';
+        nav.style.backdropFilter = past ? 'blur(14px)' : 'none';
+        nav.style.padding = past ? '14px 5vw' : '22px 5vw';
+        var navCta = nav.querySelector('[data-cta]');
+        if (navCta) {
+          navCta.style.background = past ? '#101010' : accent;
+          navCta.style.color = past ? '#f4f2ee' : '#101010';
+          navCta.style.boxShadow = past ? '0 6px 22px rgba(16,16,16,.22)' : '0 6px 24px rgba(0,0,0,.35)';
+        }
+      }
+
+      parallax.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;
+        var inner = el.firstElementChild;
+        if (inner) inner.style.transform = 'translate3d(0,' + (-p * 26).toFixed(2) + 'px,0) scale(1.06)';
+      });
+
+      var current = 'top';
+      anchors.forEach(function (a) { if (a.el && a.el.getBoundingClientRect().top <= vh * 0.4) current = a.id; });
+      var dark = current === 'top' || current === 'proceso' || y > max - vh * 0.6;
+      if (rail) rail.style.color = dark ? 'rgba(244,242,238,.55)' : 'rgba(16,16,16,.45)';
+      railItems.forEach(function (it) {
+        var on = it.dataset.railItem === current;
+        it.style.opacity = on ? '1' : '.35';
+        it.firstElementChild.style.width = on ? '30px' : '14px';
+      });
+    });
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+});
+</script>
+
+</body>
+</html>
